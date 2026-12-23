@@ -107,6 +107,7 @@ footer{max-width:960px;margin:0 auto;padding:0 22px 40px;font-size:12px;color:va
 #stateBox{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin:-14px 0 30px;display:none;box-shadow:0 4px 16px rgba(15,42,61,.06)}
 #stateBox h3{font-size:18px;color:var(--navy);margin-bottom:6px}
 #stateBox p{color:var(--ink2);font-size:14px}
+.sb-list{padding-left:18px;color:var(--ink2);font-size:14px;margin:6px 0 10px}.sb-list li{margin:5px 0}.sb-date{font-size:12px;color:var(--ink3);margin-top:8px}
 @media(max-width:640px){.feats{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
@@ -262,19 +263,20 @@ const X = {
      lead:'刚拿到签证、准备出发，或者已经到了美国？这里把出发前、落地第一周、第一个月要办的事按顺序列好。每完成一项就勾一下，进度会自动保存。',
      stages:['📦 还没出发','🛬 刚到美国','🏠 已经住下'],
      feats:[['✅','30 天清单','按顺序办完出发前到第一个月的事'],['🗺','按州查看','50 个州，选你要去的地方'],['🚗','驾照与交通','中国驾照能不能用，怎么办当地驾照'],['⏳','倒计时','设定抵达日期，看看还剩几天']],
-     stTitle:'选择你要去的州',stSub:'点一个州看看。目前纽约州已经上线，其他州正在逐步补充。',
-     stLive:'已上线', stSoon:'建设中', stNow:'当前页面', stBoxNY:'纽约州（已上线）', stBoxNYp:'查看驾照与交通内容：到页面的“驾照”待办项里展开即可。', stBoxSoon:'这个州的内容还在整理中，先从纽约州开始，后面会陆续补上。',
+     stTitle:'选择你要去的州',stSub:'点一个州看看。目前已上线六个州，其他州正在逐步补充。',
+     stLive:'已上线', stSoon:'建设中', stNow:'当前页面', stBoxNY:'纽约州（已上线）', stBoxNYp:'查看驾照与交通内容：到页面的“驾照”待办项里展开即可。', stBoxSoon:'这个州的内容还在整理中。目前已上线纽约、加州、马萨诸塞、伊利诺伊、得克萨斯、宾夕法尼亚，其他州会陆续补上。',
      cheerPhase:'🎉 这个阶段完成了！', cheerAll:'🏁 全部完成！你已经准备好了，祝一路顺利！', cheerLeft:'还剩 {n} 项，加油！'},
  en:{h:'Your US arrival, <em>one page, step by step</em>',
      lead:'Got your visa and getting ready to go, or already in the US? Everything to sort out before departure, in your first week and first month, in order. Tick each step as you go. Progress is saved automatically.',
      stages:['📦 Not yet departed','🛬 Just arrived','🏠 Settled in'],
      feats:[['✅','30-day checklist','Everything from departure to your first month, in order'],['🗺','Browse by state','All 50 states. Pick where you are headed'],['🚗','Driving & transit','Can you use your Chinese license, and how to get a local one'],['⏳','Countdown','Set your arrival date and see how many days are left']],
-     stTitle:'Pick your state',stSub:'Tap a state to look. New York is live now. Other states are being added step by step.',
-     stLive:'Live', stSoon:'Coming soon', stNow:'Live', stBoxNY:'New York (live)', stBoxNYp:'See the driving and transit notes under "Driving & transit" in the checklist.', stBoxSoon:'This state is still being prepared. We start with New York and will add more soon.',
+     stTitle:'Pick your state',stSub:'Tap a state to look. Six states are live now. More are being added step by step.',
+     stLive:'Live', stSoon:'Coming soon', stNow:'Live', stBoxNY:'New York (live)', stBoxNYp:'See the driving and transit notes under "Driving & transit" in the checklist.', stBoxSoon:'This state is still being prepared. Six states are live now (NY, CA, MA, IL, TX, PA). More are coming.',
      cheerPhase:'🎉 Phase complete!', cheerAll:'🏁 All done! You are ready. Have a great trip!', cheerLeft:'{n} to go. You can do it!'}
 };
 const STATES=[['AL','阿拉巴马','Alabama'],['AK','阿拉斯加','Alaska'],['AZ','亚利桑那','Arizona'],['AR','阿肯色','Arkansas'],['CA','加利福尼亚','California'],['CO','科罗拉多','Colorado'],['CT','康涅狄格','Connecticut'],['DE','特拉华','Delaware'],['FL','佛罗里达','Florida'],['GA','佐治亚','Georgia'],['HI','夏威夷','Hawaii'],['ID','爱达荷','Idaho'],['IL','伊利诺伊','Illinois'],['IN','印第安纳','Indiana'],['IA','爱荷华','Iowa'],['KS','堪萨斯','Kansas'],['KY','肯塔基','Kentucky'],['LA','路易斯安那','Louisiana'],['ME','缅因','Maine'],['MD','马里兰','Maryland'],['MA','马萨诸塞','Massachusetts'],['MI','密歇根','Michigan'],['MN','明尼苏达','Minnesota'],['MS','密西西比','Mississippi'],['MO','密苏里','Missouri'],['MT','蒙大拿','Montana'],['NE','内布拉斯加','Nebraska'],['NV','内华达','Nevada'],['NH','新罕布什尔','New Hampshire'],['NJ','新泽西','New Jersey'],['NM','新墨西哥','New Mexico'],['NY','纽约州','New York'],['NC','北卡罗来纳','North Carolina'],['ND','北达科他','North Dakota'],['OH','俄亥俄','Ohio'],['OK','俄克拉荷马','Oklahoma'],['OR','俄勒冈','Oregon'],['PA','宾夕法尼亚','Pennsylvania'],['RI','罗德岛','Rhode Island'],['SC','南卡罗来纳','South Carolina'],['SD','南达科他','South Dakota'],['TN','田纳西','Tennessee'],['TX','得克萨斯','Texas'],['UT','犹他','Utah'],['VT','佛蒙特','Vermont'],['VA','弗吉尼亚','Virginia'],['WA','华盛顿州','Washington'],['WV','西弗吉尼亚','West Virginia'],['WI','威斯康星','Wisconsin'],['WY','怀俄明','Wyoming'],['DC','华盛顿特区','Washington D.C.']];
-const LIVE=['NY'];
+const LIVE=['NY','CA','MA','IL','TX','PA'];
+const STATE_INFO={"CA": {"name": ["加利福尼亚", "California"], "url": "https://www.dmv.ca.gov", "label": "dmv.ca.gov", "zh": ["很多学校的留学生指南写明：F-1 学生在成为加州居民后，外国驾照的有效期很短（常见说法为入境后约 10 天），之后需要办加州驾照。", "加州不承认 IDP（国际驾照）作为驾照使用。", "办加州驾照不一定需要 SSN，但需要提供身份和居住证明。", "各学校说法不完全一致，请以加州 DMV 官网为准。"], "en": ["Many university guides say F-1 students should get a California license once they establish residency. A foreign license may only be valid for about 10 days after entry.", "California does not accept an IDP as a driver's license.", "A Social Security Number is not required for a California license, but you need identity and residency documents.", "Sources disagree on details, so check the California DMV website."]}, "MA": {"name": ["马萨诸塞", "Massachusetts"], "url": "https://www.mass.gov/orgs/massachusetts-registry-of-motor-vehicles", "label": "mass.gov RMV", "zh": ["马州的 RMV 允许外国驾照在一段时间内使用，但有人说这更适合短期访客，留学生如果要长期开车，一般需要办马州驾照。", "办理需要本人到 RMV 现场，并提供 SSN 证明或相关材料。", "外国驾照需要有英文翻译件。", "不同学校说法不同，具体规则请以马州 RMV 官网为准。"], "en": ["The RMV allows foreign licenses for a limited period, but this is mainly for short-term visitors. Students who plan to drive long term usually need a Massachusetts license.", "You must apply in person at an RMV office, and proof of SSN may be requested.", "A foreign license needs a full English translation.", "Check the RMV website for current rules."]}, "IL": {"name": ["伊利诺伊", "Illinois"], "url": "https://www.ilsos.gov", "label": "ilsos.gov", "zh": ["留学生可以申请伊州的“临时访客驾照”（TVDL），在没有 SSN 的情况下也可以办理。", "有学校提到外国驾照在入境后约 90 天内可以使用，之后需要办正式驾照。", "办理时需要到州务卿（Secretary of State）驾照办事处预约。", "具体规则以伊州州务卿官网为准。"], "en": ["International students can apply for an Illinois Temporary Visitor Driver's License (TVDL). An SSN is not required.", "Some universities say a foreign license can be used for about 90 days after arrival. After that, you need an Illinois license.", "Apply at a Secretary of State facility, and appointments may be required.", "Check the Illinois Secretary of State website for current rules."]}, "TX": {"name": ["得克萨斯", "Texas"], "url": "https://www.dps.texas.gov", "label": "dps.texas.gov", "zh": ["德州交通安全局（DPS）说明：外国驾照通常可以使用到 1 年或你成为德州居民为止，以先到者为准。", "一旦成为德州居民，需要在 90 天内申请德州驾照，否则不能继续合法驾驶。", "申请德州驾照一般需要在德州居住满 30 天，并提供两份居住证明。", "有学校提到外国驾照只能用 90 天，说法不一，请以 DPS 官网为准。"], "en": ["The Texas DPS says a foreign license can generally be used for up to one year, or until you become a Texas resident, whichever comes first.", "Once you become a Texas resident, you must apply for a Texas license within 90 days.", "You generally need to have lived in Texas for at least 30 days, and bring two proofs of residency.", "Some universities say the limit is 90 days. Check the DPS website."]}, "PA": {"name": ["宾夕法尼亚", "Pennsylvania"], "url": "https://www.pa.gov/agencies/dmv", "label": "pa.gov DMV", "zh": ["宾州 DMV 说明：不需要 IDP，有效的外国驾照对符合条件的司机来说就足够。", "有学校说明，留学生可以在首次入境后最多 1 年内用外国驾照开车。", "部分学校提到，到 PennDOT 办事前最好等待约 10 天。", "办正式宾州驾照通常需要提供 SSN 或相关材料，具体以 PennDOT 官网为准。"], "en": ["PennDOT says an IDP is not required. A valid foreign license is enough for eligible drivers.", "Some universities say international students can drive on a foreign license for up to one year from first entry.", "Some schools suggest waiting about 10 days before visiting PennDOT.", "A Pennsylvania license usually requires an SSN or related documents. Check the PennDOT website."]}};
 let selState=null;
 
 function renderStatic(){
@@ -303,11 +305,16 @@ function renderStateBox(){
   const box=document.getElementById('stateBox'), x=X[lang];
   if(!selState){box.style.display='none';return;}
   const st=STATES.find(s=>s[0]===selState);
-  const live=LIVE.includes(selState);
+  const title=`${esc(lang==='zh'?st[1]:st[2])} · ${selState}`;
   box.style.display='block';
-  box.innerHTML = live
-    ? `<h3>${esc(lang==='zh'?st[1]:st[2])} · ${selState}</h3><p>${esc(x.stBoxNYp)}</p>`
-    : `<h3>${esc(lang==='zh'?st[1]:st[2])} · ${selState}</h3><p>${esc(x.stBoxSoon)}</p>`;
+  const info=STATE_INFO[selState];
+  if(info){
+    box.innerHTML=`<h3>${title}</h3><ul class="sb-list">${info[lang].map(t=>`<li>${esc(t)}</li>`).join('')}</ul><a class="official" href="${info.url}" target="_blank" rel="noopener">${esc(info.label)} ↗</a><p class="sb-date">${lang==='zh'?'资料整理于 2026 年 12 月，以官网为准':'Compiled December 2026. Check the official site.'}</p>`;
+  } else if(selState==='NY'){
+    box.innerHTML=`<h3>${title}</h3><p>${esc(x.stBoxNYp)}</p>`;
+  } else {
+    box.innerHTML=`<h3>${title}</h3><p>${esc(x.stBoxSoon)}</p>`;
+  }
 }
 function pickState(c){ selState=c; renderStates(); renderStateBox(); }
 function scrollToStates(){ document.getElementById('st-title').scrollIntoView({behavior:'smooth',block:'start'}); }
