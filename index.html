@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arrival Toolkit · 美国留学落地工具包</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#0f2a3d;--navy2:#173d5e;--teal:#0f766e;--teal2:#115e59;--teal-l:#e6f4f1;--gold:#c9a227;--gold-l:#fdf6e3;--ink:#0f172a;--ink2:#374151;--ink3:#6b7280;--paper:#f7f9f8;--line:#d9e5e2}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;background:var(--paper);color:var(--ink);font-size:15px;line-height:1.6}
+h1,h2,h3{font-family:'Songti SC','STSong','Noto Serif SC',Georgia,serif;letter-spacing:.01em}
+a{color:var(--teal2)}
+button{font:inherit}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;padding:28px 22px 44px;position:relative;overflow:hidden}
+.hero::after{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--gold)}
+.wrap{max-width:960px;margin:0 auto}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:34px}
+.brand{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.lang{background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:6px 14px;font-size:13px;cursor:pointer}
+.lang:hover{background:rgba(255,255,255,.1)}
+.hero h1{font-size:clamp(28px,4.6vw,44px);line-height:1.15;margin-bottom:10px}
+.hero h1 em{color:var(--gold);font-style:normal}
+.hero p.lead{color:rgba(255,255,255,.72);max-width:620px;font-size:15px}
+.stats{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;margin-top:28px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:18px 20px}
+.ring{width:96px;height:96px;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring .num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700}
+.cd-label{font-size:12px;color:rgba(255,255,255,.6);margin-bottom:6px}
+.cd{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.cd .box{background:rgba(255,255,255,.1);border-radius:10px;padding:8px 12px;min-width:62px;text-align:center}
+.cd .box b{display:block;font-size:22px;line-height:1.1}
+.cd .box span{font-size:11px;color:rgba(255,255,255,.6)}
+.cd input{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:8px;padding:7px 10px;font:inherit;font-size:13px;color-scheme:dark}
+.msg{font-size:13px;color:rgba(255,255,255,.7);margin-top:8px}
+
+/* MAIN */
+main{max-width:960px;margin:0 auto;padding:28px 22px 60px}
+.phase{margin-bottom:26px}
+.phase-h{display:flex;align-items:baseline;gap:12px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.phase-h h2{font-size:21px;color:var(--navy)}
+.phase-h .when{font-size:12px;color:var(--teal2);background:var(--teal-l);padding:2px 9px;border-radius:999px;white-space:nowrap}
+.phase-h .cnt{margin-left:auto;font-size:12px;color:var(--ink3)}
+.item{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:9px;box-shadow:0 1px 3px rgba(15,42,61,.05);transition:border-color .15s,box-shadow .15s}
+.item:hover{box-shadow:0 4px 14px rgba(15,42,61,.08)}
+.item.done{background:#fbfdfc;border-color:#b7dcd5}
+.row{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;cursor:pointer}
+.row input{margin-top:4px;width:18px;height:18px;accent-color:var(--teal);flex-shrink:0;cursor:pointer}
+.t{flex:1;min-width:0}
+.t b{font-size:15px;display:block;color:var(--ink)}
+.item.done .t b{text-decoration:line-through;color:var(--ink3)}
+.t small{color:var(--ink3);font-size:12px}
+.chev{color:var(--ink3);font-size:13px;transition:transform .2s;margin-top:3px}
+.item.open .chev{transform:rotate(90deg)}
+.detail{display:none;padding:0 16px 16px 46px;color:var(--ink2);font-size:14px}
+.item.open .detail{display:block}
+.detail ul{padding-left:18px;margin:6px 0}
+.detail li{margin:3px 0}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:6px;background:var(--gold-l);color:#8a6a10;margin-right:6px;margin-top:6px}
+.official{display:inline-block;margin-top:8px;font-size:13px;text-decoration:none;border-bottom:1px solid rgba(15,118,110,.3)}
+
+/* CITY */
+.city-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.city{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:0 1px 3px rgba(15,42,61,.05)}
+.city h3{font-size:17px;color:var(--navy);margin-bottom:2px}
+.city .sub{font-size:12px;color:var(--ink3);margin-bottom:10px}
+.city ul{padding-left:18px;font-size:13.5px;color:var(--ink2)}
+.city li{margin:4px 0}
+.soon{border:1px dashed #b9c9c5;background:transparent;box-shadow:none;color:var(--ink3);text-align:center;padding:24px}
+
+footer{max-width:960px;margin:0 auto;padding:0 22px 40px;font-size:12px;color:var(--ink3)}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">Arrival Toolkit · 落地工具包</div>
+      <button class="lang" id="langBtn" onclick="toggleLang()">EN</button>
+    </div>
+    <h1 id="h-title"></h1>
+    <p class="lead" id="h-lead"></p>
+
+    <div class="stats">
+      <div class="ring">
+        <svg width="96" height="96" viewBox="0 0 96 96">
+          <circle cx="48" cy="48" r="40" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="8"/>
+          <circle id="ringArc" cx="48" cy="48" r="40" fill="none" stroke="#c9a227" stroke-width="8" stroke-linecap="round" stroke-dasharray="251.2" stroke-dashoffset="251.2" style="transition:stroke-dashoffset .5s"/>
+        </svg>
+        <div class="num" id="ringNum">0%</div>
+      </div>
+      <div>
+        <div class="cd-label" id="cdLabel"></div>
+        <div class="cd">
+          <div class="box"><b id="cdD">--</b><span id="cdDl"></span></div>
+          <input type="date" id="arrive" onchange="saveArrive()">
+        </div>
+        <div class="msg" id="cdMsg"></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main"></main>
+
+<main style="padding-top:0">
+  <div class="phase">
+    <div class="phase-h"><h2 id="city-h"></h2></div>
+    <div class="city-grid" id="cities"></div>
+  </div>
+</main>
+
+<footer id="foot"></footer>
+
+<script>
+/* ---------- content (zh / en) ---------- */
+const PHASES = [
+ {id:'pre', when:{zh:'出发前',en:'Before you leave'}, title:{zh:'出发前准备',en:'Before departure'}, items:[
+  {id:'i20', t:{zh:'确认 I-20 和 SEVIS 费已支付',en:'Confirm your I-20 and SEVIS fee'}, s:{zh:'签证面试前必备',en:'Needed for the visa interview'},
+   d:{zh:['I-20 上的姓名、出生日期、学校代码要与护照一致。','SEVIS I-901 费用用于签证，需保存付款收据。'],en:['Name, birth date and school code on your I-20 must match your passport.','Keep the SEVIS I-901 payment receipt for your visa interview.']},
+   link:['https://www.studyinthestates.dhs.gov','studyinthestates.dhs.gov']},
+  {id:'visa', t:{zh:'完成签证面试预约',en:'Book and attend the visa interview'}, s:{zh:'F-1 学生签证',en:'F-1 student visa'},
+   d:{zh:['带好护照、I-20、SEVIS 收据、成绩单和录取信。','面试时用英文简单说明学习计划和资金来源。'],en:['Bring your passport, I-20, SEVIS receipt, transcripts and admission letter.','Be ready to explain your study plan and how you will pay for it.']},
+   link:['https://travel.state.gov','travel.state.gov']},
+  {id:'ins', t:{zh:'确认学校要求的健康保险',en:'Check the health insurance your school requires'}, s:{zh:'多数学校强制要求',en:'Required by most schools'},
+   d:{zh:['大多数学校要求购买学校指定或符合标准的保险，查看保险是否覆盖美国的就医费用。','美国医疗费用很高，没有保险的话，一次急诊就可能超过数千美元。'],en:['Most schools require an approved plan. Check it covers care in the US.','US medical bills are high. One emergency visit can cost thousands of dollars.']}},
+  {id:'docs', t:{zh:'整理随身文件的电子备份',en:'Make digital copies of key documents'}, s:{zh:'护照、I-20、签证页、录取信',en:'Passport, I-20, visa page, admission letter'},
+   d:{zh:['拍照或扫描后存到云盘，并给家人一份。','原件单独放在随身包里，不要放托运行李。'],en:['Scan them to cloud storage and share access with family.','Keep originals in your carry-on, not checked luggage.']}},
+  {id:'card', t:{zh:'带一张可用的国际信用卡和少量美元现金',en:'Bring an international card and some USD cash'}, s:{zh:'落地前几天的开销',en:'For the first few days'},
+   d:{zh:['先确认卡没有海外交易限制，并提前通知发卡行。','落地后开银行账户前，现金和信用卡是主要的付款方式。'],en:['Check there are no overseas transaction blocks and notify your bank.','Before you open a US bank account, cash and your card will cover you.']}}
+ ]},
+ {id:'wk1', when:{zh:'落地第 1 周',en:'Week 1'}, title:{zh:'入学报到与基础生活',en:'Check in and set up daily life'}, items:[
+  {id:'checkin', t:{zh:'在学校的国际学生办公室（ISS）报到',en:'Check in with the International Student Office (ISS)'}, s:{zh:'SEVIS 报到必须完成',en:'Required for SEVIS check-in'},
+   d:{zh:['带上护照、I-20 和签证，完成 SEVIS 报到。','问清楚你的 I-20 有效期和下一步需要的材料。'],en:['Bring your passport, I-20 and visa to complete SEVIS check-in.','Ask about your I-20 expiry date and the next steps you need.']}},
+  {id:'bank', t:{zh:'开银行账户',en:'Open a US bank account'}, s:{zh:'很多银行提供学生账户',en:'Many banks offer student accounts'},
+   d:{zh:['常见需要：护照、I-20、学校的住址证明。','部分银行可以在没有 SSN 的情况下开户，开户前先查清楚。','开户后可以把学费、房租的付款方式统一到这个账户。'],en:['Typical documents: passport, I-20, and a proof of address.','Some banks open accounts without an SSN. Check before you go.','Once open, use it for tuition and rent payments.']}},
+  {id:'phone', t:{zh:'办一张美国手机卡',en:'Get a US phone plan'}, s:{zh:'预付费套餐更灵活',en:'Prepaid plans are flexible'},
+   d:{zh:['很多学生选预付费套餐，不需要信用记录。','办卡时要求的身份材料各家不同，可以先在线查看。'],en:['Many students choose prepaid plans, which do not need a credit history.','Required documents vary by carrier. Check online first.']}},
+  {id:'housing', t:{zh:'确定住处并签约',en:'Confirm your housing and sign the lease'}, s:{zh:'校内宿舍优先',en:'On-campus housing comes first'},
+   d:{zh:['先了解学校宿舍的申请截止日期，很多学校的校外住房也有学校办公室提供的资源。','签约前检查合同中的押金、提前退租条款、水电费分摊方式。','不要在没有看房的情况下转账押金。'],en:['Check the on-campus deadline first. Your school housing office may list off-campus options.','Before signing, check the deposit, early-termination clause, and how utilities are split.','Never wire a deposit before you have seen the place.']}},
+  {id:'transit', t:{zh:'熟悉学校和城市的交通',en:'Learn the campus and city transit'}, s:{zh:'通勤、购物和采购',en:'For commuting and errands'},
+   d:{zh:['很多大学城有学校班车或公交，学生证往往可以免费或打折乘坐。','如果需要开车，需要美国驾照或国际驾照，汽车保险通常比较贵。'],en:['Many campuses run shuttles or bus lines, often free or discounted with your student ID.','Driving needs a US or international license, and car insurance is often expensive.']}}
+ ]},
+ {id:'m1', when:{zh:'第一个月',en:'First month'}, title:{zh:'把生活安顿好',en:'Settle into daily life'}, items:[
+  {id:'ssn', t:{zh:'了解 SSN 的申请条件',en:'Understand when you can apply for an SSN'}, s:{zh:'有工作授权后才能申请',en:'Only once you have work authorization'},
+   d:{zh:['F-1 学生通常不能仅因为上学而申请 SSN，需要有工作授权（如校内工作或 OPT）后才可以申请。','在没有授权之前，不要随便向雇主提供虚假信息。'],en:['F-1 students generally cannot get an SSN just for studying. You need work authorization, such as on-campus work or OPT.','Until then, never give an employer false information.']},
+   link:['https://www.ssa.gov','ssa.gov']},
+  {id:'tax', t:{zh:'记住每年要报税（Form 8843）',en:'Remember your annual tax filing (Form 8843)'}, s:{zh:'即使没有收入也需要',en:'Required even without income'},
+   d:{zh:['F-1 学生通常需要提交 Form 8843，即使没有收入。','如果有在美国的收入，还需要报税。具体情况请咨询学校的国际学生办公室或税务专业人士。'],en:['F-1 students generally file Form 8843 even with no income.','If you earn US income, you also need to file a tax return. Ask your ISS office or a tax professional.']},
+   link:['https://www.irs.gov','irs.gov']},
+  {id:'groc', t:{zh:'找到最近的超市和生活用品店',en:'Find the nearest grocery store and essentials'}, s:{zh:'超市、药店、生活用品',en:'Groceries, pharmacy, essentials'},
+   d:{zh:['Walmart、Target、Kroger 等大超市通常价格较低。','亚洲超市可以买到部分中国食材，价格通常高一些。'],en:['Walmart, Target and Kroger are usually cheaper.','Asian grocers stock many Chinese ingredients, often at higher prices.']}},
+  {id:'health', t:{zh:'了解学校的医疗服务',en:'Learn how campus health services work'}, s:{zh:'看病前先了解流程',en:'Know the process before you need it'},
+   d:{zh:['学校通常有校医院，预约和看诊的流程可以先在学校网站查看。','去急诊或私人诊所前，先确认保险是否可以报销。'],en:['Most schools have a campus health center. Check how to book on the school website.','Before going to an urgent care or private clinic, check if your insurance covers it.']}}
+ ]}
+];
+
+const CITIES = [
+ {zh:'伊萨卡（康奈尔）',en:'Ithaca (Cornell)', tips:{
+   zh:['学校班车在校园内外都很方便，学生证通常可以免费乘坐。','市中心步行就能到大部分餐馆和超市。','冬天很冷，请提前准备好保暖衣物。'],
+   en:['Campus buses cover much of the area. Your student ID often gets you a free ride.','Downtown is walkable for most restaurants and groceries.','Winters are cold. Plan your warm clothing before you arrive.']}},
+ {zh:'更多城市',en:'More cities', soon:true}
+];
+
+/* ---------- i18n ---------- */
+const UI = {
+ zh:{title:'美国留学落地工具包',lead:'从出发前到落地第一个月，把要办的事一条条做完。进度会自动保存在这台设备上。',
+  cd:'距离抵达美国还有',days:'天',cdNone:'设置抵达日期，看看还有多久',cdPast:'已经抵达，欢迎来到美国！',
+  cdHint:'输入抵达日期',ringLabel:'已完成',
+  cityH:'大学城速览',foot:'信息更新于 2026 年 12 月。政策和费用会变化，请以官方网站为准。本页面仅供参考，不构成法律或税务建议。',
+  done:'已完成', reset:'重置进度'},
+ en:{title:'US Arrival Toolkit',lead:'Work through everything from departure to your first month, one step at a time. Progress is saved on this device.',
+  cd:'Days until you arrive in the US',days:'days',cdNone:'Set your arrival date to see the countdown',cdPast:'You have arrived. Welcome to the US!',
+  cdHint:'Set arrival date',ringLabel:'completed',
+  cityH:'Campus city guides',foot:'Updated December 2026. Policies and prices change, so check official sites. This page is for reference only and is not legal or tax advice.',
+  done:'Done', reset:'Reset progress'}
+};
+let lang = localStorage.getItem('lang') || 'zh';
+const T = (o)=> (o && typeof o==='object') ? (o[lang]??o.zh) : o;
+const state = JSON.parse(localStorage.getItem('done')||'{}');
+function save(){ try{localStorage.setItem('done',JSON.stringify(state));}catch(e){} }
+function saveArrive(){ try{localStorage.setItem('arrive',document.getElementById('arrive').value);}catch(e){} updateCountdown(); }
+
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+
+function renderItem(it){
+  const done=!!state[it.id];
+  const det=(it.d? (T(it.d)).map(x=>`<li>${esc(x)}</li>`).join('') : '');
+  const link=it.link? `<br><a class="official" href="https://${it.link[1]}" target="_blank" rel="noopener">${esc(it.link[1])} ↗</a>` : '';
+  return `<div class="item ${done?'done':''}" id="it-${it.id}">
+    <div class="row" onclick="toggleOpen('${it.id}',event)">
+      <input type="checkbox" ${done?'checked':''} onclick="event.stopPropagation()" onchange="toggleDone('${it.id}',this.checked)" aria-label="done">
+      <div class="t"><b>${esc(T(it.t))}</b><small>${esc(T(it.s)||'')}</small></div>
+      <span class="chev">▶</span>
+    </div>
+    <div class="detail"><ul>${det}</ul>${link}</div>
+  </div>`;
+}
+
+function renderMain(){
+  const main=document.getElementById('main');
+  main.innerHTML = PHASES.map(p=>{
+    const done=p.items.filter(i=>state[i.id]).length;
+    return `<section class="phase">
+      <div class="phase-h"><span class="when">${esc(T(p.when))}</span><h2>${esc(T(p.title))}</h2><span class="cnt" id="cnt-${p.id}">${done}/${p.items.length}</span></div>
+      ${p.items.map(renderItem).join('')}
+    </section>`;
+  }).join('');
+}
+
+function renderCities(){
+  document.getElementById('cities').innerHTML = CITIES.map(c=>{
+    if(c.soon) return `<div class="city soon"><b>${esc(T(c))}</b><div class="sub">${lang==='zh'?'更多大学城内容陆续添加中':'More campus guides coming soon'}</div></div>`;
+    return `<div class="city"><h3>${esc(T(c))}</h3><div class="sub">${lang==='zh'?'学校周边速览':'Quick campus-area notes'}</div><ul>${T(c.tips).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
+  }).join('');
+}
+
+function renderStatic(){
+  const u=UI[lang];
+  document.documentElement.lang = lang==='zh'?'zh':'en';
+  document.title = lang==='zh' ? 'Arrival Toolkit · 美国留学落地工具包' : 'Arrival Toolkit · US Arrival Guide';
+  document.getElementById('langBtn').textContent = lang==='zh'?'EN':'中文';
+  document.getElementById('h-title').innerHTML = lang==='zh' ? '落地前 30 天<br><em>工具包</em>' : 'Your 30-day<br><em>arrival toolkit</em>';
+  document.getElementById('h-lead').textContent = u.lead;
+  document.getElementById('city-h').textContent = u.cityH;
+  document.getElementById('foot').innerHTML = `<p>${esc(u.foot)}</p><p style="margin-top:8px"><a href="#" onclick="resetAll();return false;">${esc(u.reset)}</a></p>`;
+  renderMain(); renderCities(); updateProgress(); updateCountdown();
+}
+
+function toggleLang(){ lang = lang==='zh'?'en':'zh'; localStorage.setItem('lang',lang); renderStatic(); }
+function toggleOpen(id,e){ const el=document.getElementById('it-'+id); el.classList.toggle('open'); }
+function toggleDone(id,v){ if(v) state[id]=true; else delete state[id]; save(); renderMain(); updateProgress(); }
+function resetAll(){ if(!confirm(lang==='zh'?'确定重置所有进度？':'Reset all progress?')) return; for(const k in state) delete state[k]; save(); renderMain(); updateProgress(); }
+
+function updateProgress(){
+  const all=PHASES.flatMap(p=>p.items); const n=all.filter(i=>state[i.id]).length;
+  const pct=Math.round(n/all.length*100);
+  document.getElementById('ringArc').style.strokeDashoffset = 251.2*(1-pct/100);
+  document.getElementById('ringNum').textContent = pct+'%';
+}
+
+function updateCountdown(){
+  const u=UI[lang];
+  document.getElementById('cdLabel').textContent = u.cd;
+  const v=localStorage.getItem('arrive')||''; const inp=document.getElementById('arrive');
+  if(inp.value!==v) inp.value=v;
+  const d=document.getElementById('cdD'), dl=document.getElementById('cdDl'), m=document.getElementById('cdMsg');
+  if(!v){ d.textContent='--'; dl.textContent=u.days; m.textContent=u.cdNone; return; }
+  const today=new Date(); today.setHours(0,0,0,0);
+  const target=new Date(v+'T00:00:00');
+  const diff=Math.round((target-today)/86400000);
+  if(diff>0){ d.textContent=diff; dl.textContent=u.days; m.textContent=''; }
+  else { d.textContent='0'; dl.textContent=u.days; m.textContent=u.cdPast; }
+}
+
+renderStatic();
+</script>
+</body>
+</html>
