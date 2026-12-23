@@ -70,6 +70,44 @@ main{max-width:960px;margin:0 auto;padding:28px 22px 60px}
 .soon{border:1px dashed #b9c9c5;background:transparent;box-shadow:none;color:var(--ink3);text-align:center;padding:24px}
 
 footer{max-width:960px;margin:0 auto;padding:0 22px 40px;font-size:12px;color:var(--ink3)}
+
+/* V2 — clearer hero, fun interactions */
+.hero{padding:34px 22px 40px}
+.hero h1{font-size:clamp(30px,5vw,50px)}
+.hero h1 em{color:var(--gold)}
+.hero p.lead{font-size:16px;color:rgba(255,255,255,.8);max-width:640px}
+.stage-row{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 4px}
+.stage-btn{background:var(--gold);color:var(--navy);border:none;border-radius:999px;padding:10px 18px;font-weight:700;font-size:14px;cursor:pointer;transition:transform .15s,box-shadow .15s;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.stage-btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.stage-btn.ghost{background:rgba(255,255,255,.1);color:#fff;box-shadow:none;border:1px solid rgba(255,255,255,.25)}
+.stage-btn.ghost:hover{background:rgba(255,255,255,.18)}
+.feats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px}
+.feat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px;cursor:pointer;transition:background .15s,transform .15s;text-align:left;color:#fff}
+.feat:hover{background:rgba(255,255,255,.14);transform:translateY(-2px)}
+.feat .ic{font-size:24px;margin-bottom:6px}
+.feat b{display:block;font-size:14px;margin-bottom:2px}
+.feat span{font-size:12px;color:rgba(255,255,255,.65);line-height:1.45}
+.stats{margin-top:20px}
+.item.open{border-color:#8fcfc4}
+.item .row:hover{background:#fbfdfc}
+.cheer{position:fixed;left:50%;top:18px;transform:translateX(-50%) translateY(-120%);background:#fff;color:var(--navy);border:2px solid var(--gold);padding:10px 18px;border-radius:999px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.2);transition:transform .4s cubic-bezier(.2,.9,.3,1.2);z-index:50;font-size:14px}
+.cheer{opacity:0;pointer-events:none}.cheer.show{transform:translateX(-50%) translateY(0);opacity:1}
+.sec-title{font-family:'Songti SC','STSong','Noto Serif SC',Georgia,serif;font-size:22px;color:var(--navy);margin:8px 0 4px}
+.sec-sub{color:var(--ink3);font-size:14px;margin-bottom:14px}
+.states{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;margin-bottom:30px}
+.st{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 8px;text-align:center;cursor:pointer;transition:transform .15s,border-color .15s,box-shadow .15s;font:inherit;color:var(--ink)}
+.st:hover{transform:translateY(-2px);border-color:var(--teal);box-shadow:0 6px 16px rgba(15,42,61,.08)}
+.st .code{font-size:18px;font-weight:800;color:var(--navy);letter-spacing:.04em}
+.st .nm{font-size:12px;color:var(--ink2)}
+.st.live{background:var(--teal-l);border-color:#8fcfc4}
+.st.live::after{content:'已上线';display:block;font-size:10px;color:var(--teal2);margin-top:3px}
+.st.soon .code{color:#9aa7a4}
+.st.soon .nm{color:var(--ink3)}
+.st.sel{outline:2px solid var(--gold)}
+#stateBox{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin:-14px 0 30px;display:none;box-shadow:0 4px 16px rgba(15,42,61,.06)}
+#stateBox h3{font-size:18px;color:var(--navy);margin-bottom:6px}
+#stateBox p{color:var(--ink2);font-size:14px}
+@media(max-width:640px){.feats{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
@@ -77,17 +115,21 @@ footer{max-width:960px;margin:0 auto;padding:0 22px 40px;font-size:12px;color:va
 <header class="hero">
   <div class="wrap">
     <div class="topbar">
-      <div class="brand">Arrival Toolkit · 落地工具包</div>
+      <div class="brand">✈️ Arrival Toolkit</div>
       <button class="lang" id="langBtn" onclick="toggleLang()">EN</button>
     </div>
     <h1 id="h-title"></h1>
     <p class="lead" id="h-lead"></p>
 
+    <div class="stage-row" id="stageRow"></div>
+
+    <div class="feats" id="feats"></div>
+
     <div class="stats">
       <div class="ring">
         <svg width="96" height="96" viewBox="0 0 96 96">
           <circle cx="48" cy="48" r="40" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="8"/>
-          <circle id="ringArc" cx="48" cy="48" r="40" fill="none" stroke="#c9a227" stroke-width="8" stroke-linecap="round" stroke-dasharray="251.2" stroke-dashoffset="251.2" style="transition:stroke-dashoffset .5s"/>
+          <circle id="ringArc" cx="48" cy="48" r="40" fill="none" stroke="#c9a227" stroke-width="8" stroke-linecap="round" stroke-dasharray="251.2" stroke-dashoffset="251.2" style="transition:stroke-dashoffset .6s"/>
         </svg>
         <div class="num" id="ringNum">0%</div>
       </div>
@@ -104,12 +146,13 @@ footer{max-width:960px;margin:0 auto;padding:0 22px 40px;font-size:12px;color:va
 </header>
 
 <main id="main"></main>
+<div class="cheer" id="cheer"></div>
 
-<section style="max-width:960px;margin:0 auto;padding:0 22px 28px">
-  <div class="phase">
-    <div class="phase-h"><h2 id="city-h"></h2></div>
-    <div class="city-grid" id="cities"></div>
-  </div>
+<section style="max-width:960px;margin:0 auto;padding:6px 22px 28px">
+  <h2 class="sec-title" id="st-title"></h2>
+  <p class="sec-sub" id="st-sub"></p>
+  <div id="stateBox"></div>
+  <div class="states" id="states"></div>
 </section>
 
 <footer id="foot"></footer>
@@ -191,7 +234,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','
 function renderItem(it){
   const done=!!state[it.id];
   const det=(it.d? (T(it.d)).map(x=>`<li>${esc(x)}</li>`).join('') : '');
-  const link=it.link? `<br><a class="official" href="https://${it.link[1]}" target="_blank" rel="noopener">${esc(it.link[1])} ↗</a>` : '';
+  const link=it.link? `<br><a class="official" href="${it.link[0]}" target="_blank" rel="noopener">${esc(it.link[1])} ↗</a>` : '';
   return `<div class="item ${done?'done':''}" id="it-${it.id}">
     <div class="row" onclick="toggleOpen('${it.id}',event)">
       <input type="checkbox" ${done?'checked':''} onclick="event.stopPropagation()" onchange="toggleDone('${it.id}',this.checked)" aria-label="done">
@@ -213,28 +256,89 @@ function renderMain(){
   }).join('');
 }
 
-function renderCities(){
-  document.getElementById('cities').innerHTML = CITIES.map(c=>{
-    if(c.soon) return `<div class="city soon"><b>${esc(T(c))}</b><div class="sub">${lang==='zh'?'更多大学城内容陆续添加中':'More campus guides coming soon'}</div></div>`;
-    return `<div class="city"><h3>${esc(T(c))}</h3><div class="sub">${lang==='zh'?'学校周边速览':'Quick campus-area notes'}</div><ul>${T(c.tips).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
-  }).join('');
-}
+
+const X = {
+ zh:{h:'美国留学落地，<em>一页讲清楚</em>',
+     lead:'刚拿到签证、准备出发，或者已经到了美国？这里把出发前、落地第一周、第一个月要办的事按顺序列好。每完成一项就勾一下，进度会自动保存。',
+     stages:['📦 还没出发','🛬 刚到美国','🏠 已经住下'],
+     feats:[['✅','30 天清单','按顺序办完出发前到第一个月的事'],['🗺','按州查看','50 个州，选你要去的地方'],['🚗','驾照与交通','中国驾照能不能用，怎么办当地驾照'],['⏳','倒计时','设定抵达日期，看看还剩几天']],
+     stTitle:'选择你要去的州',stSub:'点一个州看看。目前纽约州已经上线，其他州正在逐步补充。',
+     stLive:'已上线', stSoon:'建设中', stNow:'当前页面', stBoxNY:'纽约州（已上线）', stBoxNYp:'查看驾照与交通内容：到页面的“驾照”待办项里展开即可。', stBoxSoon:'这个州的内容还在整理中，先从纽约州开始，后面会陆续补上。',
+     cheerPhase:'🎉 这个阶段完成了！', cheerAll:'🏁 全部完成！你已经准备好了，祝一路顺利！', cheerLeft:'还剩 {n} 项，加油！'},
+ en:{h:'Your US arrival, <em>one page, step by step</em>',
+     lead:'Got your visa and getting ready to go, or already in the US? Everything to sort out before departure, in your first week and first month, in order. Tick each step as you go. Progress is saved automatically.',
+     stages:['📦 Not yet departed','🛬 Just arrived','🏠 Settled in'],
+     feats:[['✅','30-day checklist','Everything from departure to your first month, in order'],['🗺','Browse by state','All 50 states. Pick where you are headed'],['🚗','Driving & transit','Can you use your Chinese license, and how to get a local one'],['⏳','Countdown','Set your arrival date and see how many days are left']],
+     stTitle:'Pick your state',stSub:'Tap a state to look. New York is live now. Other states are being added step by step.',
+     stLive:'Live', stSoon:'Coming soon', stNow:'Live', stBoxNY:'New York (live)', stBoxNYp:'See the driving and transit notes under "Driving & transit" in the checklist.', stBoxSoon:'This state is still being prepared. We start with New York and will add more soon.',
+     cheerPhase:'🎉 Phase complete!', cheerAll:'🏁 All done! You are ready. Have a great trip!', cheerLeft:'{n} to go. You can do it!'}
+};
+const STATES=[['AL','阿拉巴马','Alabama'],['AK','阿拉斯加','Alaska'],['AZ','亚利桑那','Arizona'],['AR','阿肯色','Arkansas'],['CA','加利福尼亚','California'],['CO','科罗拉多','Colorado'],['CT','康涅狄格','Connecticut'],['DE','特拉华','Delaware'],['FL','佛罗里达','Florida'],['GA','佐治亚','Georgia'],['HI','夏威夷','Hawaii'],['ID','爱达荷','Idaho'],['IL','伊利诺伊','Illinois'],['IN','印第安纳','Indiana'],['IA','爱荷华','Iowa'],['KS','堪萨斯','Kansas'],['KY','肯塔基','Kentucky'],['LA','路易斯安那','Louisiana'],['ME','缅因','Maine'],['MD','马里兰','Maryland'],['MA','马萨诸塞','Massachusetts'],['MI','密歇根','Michigan'],['MN','明尼苏达','Minnesota'],['MS','密西西比','Mississippi'],['MO','密苏里','Missouri'],['MT','蒙大拿','Montana'],['NE','内布拉斯加','Nebraska'],['NV','内华达','Nevada'],['NH','新罕布什尔','New Hampshire'],['NJ','新泽西','New Jersey'],['NM','新墨西哥','New Mexico'],['NY','纽约州','New York'],['NC','北卡罗来纳','North Carolina'],['ND','北达科他','North Dakota'],['OH','俄亥俄','Ohio'],['OK','俄克拉荷马','Oklahoma'],['OR','俄勒冈','Oregon'],['PA','宾夕法尼亚','Pennsylvania'],['RI','罗德岛','Rhode Island'],['SC','南卡罗来纳','South Carolina'],['SD','南达科他','South Dakota'],['TN','田纳西','Tennessee'],['TX','得克萨斯','Texas'],['UT','犹他','Utah'],['VT','佛蒙特','Vermont'],['VA','弗吉尼亚','Virginia'],['WA','华盛顿州','Washington'],['WV','西弗吉尼亚','West Virginia'],['WI','威斯康星','Wisconsin'],['WY','怀俄明','Wyoming'],['DC','华盛顿特区','Washington D.C.']];
+const LIVE=['NY'];
+let selState=null;
 
 function renderStatic(){
-  const u=UI[lang];
+  const u=UI[lang], x=X[lang];
   document.documentElement.lang = lang==='zh'?'zh':'en';
-  document.title = lang==='zh' ? 'Arrival Toolkit · 美国留学落地工具包' : 'Arrival Toolkit · US Arrival Guide';
+  document.title = lang==='zh' ? '美国留学落地工具包' : 'US Arrival Toolkit';
   document.getElementById('langBtn').textContent = lang==='zh'?'EN':'中文';
-  document.getElementById('h-title').innerHTML = lang==='zh' ? '落地前 30 天<br><em>工具包</em>' : 'Your 30-day<br><em>arrival toolkit</em>';
-  document.getElementById('h-lead').textContent = u.lead;
-  document.getElementById('city-h').textContent = u.cityH;
+  document.getElementById('h-title').innerHTML = x.h;
+  document.getElementById('h-lead').textContent = x.lead;
+  document.getElementById('stageRow').innerHTML = x.stages.map((t,i)=>`<button class="stage-btn ${i?'ghost':''}" onclick="jumpTo(${['pre','wk1','m1'][i]})">${esc(t)}</button>`).join('');
+  document.getElementById('feats').innerHTML = x.feats.map((f,i)=>`<button class="feat" onclick="${['jumpTo(\'pre\')','scrollToStates()','jumpTo(\'drive\')','scrollToTop()'][i]}"><div class="ic">${f[0]}</div><b>${esc(f[1])}</b><span>${esc(f[2])}</span></button>`).join('');
+  document.getElementById('st-title').textContent = x.stTitle;
+  document.getElementById('st-sub').textContent = x.stSub;
   document.getElementById('foot').innerHTML = `<p>${esc(u.foot)}</p><p style="margin-top:8px"><a href="#" onclick="resetAll();return false;">${esc(u.reset)}</a></p>`;
-  renderMain(); renderCities(); updateProgress(); updateCountdown();
+  renderMain(); renderStates(); updateProgress(); updateCountdown(); renderStateBox();
 }
 
+function renderStates(){
+  const x=X[lang];
+  document.getElementById('states').innerHTML = STATES.map(([c,zh,en])=>{
+    const live=LIVE.includes(c);
+    return `<button class="st ${live?'live':'soon'} ${selState===c?'sel':''}" onclick="pickState('${c}')"><div class="code">${c}</div><div class="nm">${esc(lang==='zh'?zh:en)}</div></button>`;
+  }).join('');
+}
+function renderStateBox(){
+  const box=document.getElementById('stateBox'), x=X[lang];
+  if(!selState){box.style.display='none';return;}
+  const st=STATES.find(s=>s[0]===selState);
+  const live=LIVE.includes(selState);
+  box.style.display='block';
+  box.innerHTML = live
+    ? `<h3>${esc(lang==='zh'?st[1]:st[2])} · ${selState}</h3><p>${esc(x.stBoxNYp)}</p>`
+    : `<h3>${esc(lang==='zh'?st[1]:st[2])} · ${selState}</h3><p>${esc(x.stBoxSoon)}</p>`;
+}
+function pickState(c){ selState=c; renderStates(); renderStateBox(); }
+function scrollToStates(){ document.getElementById('st-title').scrollIntoView({behavior:'smooth',block:'start'}); }
+function scrollToTop(){ window.scrollTo({top:0,behavior:'smooth'}); }
+function jumpTo(id){
+  const el=document.querySelector(`#main .phase:nth-of-type(1)`); // fallback
+  const target = id==='drive' ? document.getElementById('it-drive') : document.getElementById('cnt-'+id);
+  if(!target) return;
+  const node = id==='drive' ? target : target.closest('.phase');
+  node.scrollIntoView({behavior:'smooth',block:'start'});
+  if(id==='drive'){ node.classList.add('open'); }
+}
+function showCheer(msg){
+  const el=document.getElementById('cheer'); el.textContent=msg; el.classList.add('show');
+  clearTimeout(window._ch); window._ch=setTimeout(()=>el.classList.remove('show'),2600);
+}
 function toggleLang(){ lang = lang==='zh'?'en':'zh'; localStorage.setItem('lang',lang); renderStatic(); }
 function toggleOpen(id,e){ const el=document.getElementById('it-'+id); el.classList.toggle('open'); }
-function toggleDone(id,v){ if(v) state[id]=true; else delete state[id]; save(); renderMain(); updateProgress(); }
+function toggleDone(id,v){
+  if(v) state[id]=true; else delete state[id];
+  save(); renderMain(); updateProgress();
+  const x=X[lang];
+  if(v){
+    const all=PHASES.flatMap(p=>p.items);
+    const left=all.filter(i=>!state[i.id]).length;
+    const ph=PHASES.find(p=>p.items.some(i=>i.id===id));
+    if(left===0) showCheer(x.cheerAll);
+    else if(ph && ph.items.every(i=>state[i.id])) showCheer(x.cheerPhase);
+    else if(left<=3) showCheer(x.cheerLeft.replace('{n}',left));
+  }
+}
 function resetAll(){ if(!confirm(lang==='zh'?'确定重置所有进度？':'Reset all progress?')) return; for(const k in state) delete state[k]; save(); renderMain(); updateProgress(); }
 
 function updateProgress(){
